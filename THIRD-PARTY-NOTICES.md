@@ -18,9 +18,11 @@ of the shipped binaries (`cmd/api`, `cmd/agent`, `cmd/collector`) via
 | github.com/bahlo/generic-list-go | BSD-3-Clause |
 | github.com/beevik/etree | BSD-2-Clause |
 | github.com/buger/jsonparser | MIT |
+| github.com/cespare/xxhash/v2 | MIT |
 | github.com/crewjam/saml | BSD-2-Clause |
 | github.com/google/uuid | BSD-3-Clause |
 | github.com/dustin/go-humanize | MIT |
+| github.com/go-logr/logr, go-logr/stdr | Apache-2.0 |
 | github.com/invopop/jsonschema | MIT |
 | github.com/jackc/pgpassfile | MIT |
 | github.com/jackc/pgservicefile | MIT |
@@ -30,6 +32,7 @@ of the shipped binaries (`cmd/api`, `cmd/agent`, `cmd/collector`) via
 | github.com/mattermost/xml-roundtrip-validator | Apache-2.0 |
 | github.com/mattn/go-isatty | MIT |
 | github.com/ncruces/go-strftime | MIT |
+| github.com/pb33f/go-yaml | Apache-2.0 (with MIT-licensed files ported from libyaml) |
 | github.com/pb33f/ordered-map/v2 | Apache-2.0 |
 | github.com/remyoudompheng/bigfft | BSD-3-Clause |
 | github.com/russellhaering/goxmldsig | Apache-2.0 |
@@ -38,7 +41,7 @@ of the shipped binaries (`cmd/api`, `cmd/agent`, `cmd/collector`) via
 | github.com/tidwall/match | MIT |
 | github.com/tidwall/pretty | MIT |
 | github.com/tidwall/sjson | MIT |
-| go.yaml.in/yaml/v4 | MIT |
+| go.opentelemetry.io/otel (+ log, metric, trace), go.opentelemetry.io/auto/sdk | Apache-2.0 |
 | golang.org/x/crypto, x/sync, x/sys, x/text | BSD-3-Clause |
 | gopkg.in/yaml.v3 | MIT |
 | modernc.org/libc | BSD-3-Clause (embeds separately-licensed third-party components — see `LICENSE-3RD-PARTY.md` in its source at https://gitlab.com/cznic/libc) |
@@ -49,10 +52,12 @@ of the shipped binaries (`cmd/api`, `cmd/agent`, `cmd/collector`) via
 ## Apache License 2.0
 
 Covers: `aws-sdk-go-v2` and its submodules, `smithy-go`, `jonboulle/clockwork`,
-`mattermost/xml-roundtrip-validator`, `pb33f/ordered-map/v2`,
-`russellhaering/goxmldsig`.
+`go-logr/logr`, `go-logr/stdr`, `mattermost/xml-roundtrip-validator`,
+`pb33f/go-yaml`, `pb33f/ordered-map/v2`, `russellhaering/goxmldsig`,
+`go.opentelemetry.io/otel` (with its `log`, `metric` and `trace` modules) and
+`go.opentelemetry.io/auto/sdk`.
 
-Two of these ship their own NOTICE file, reproduced here per the license's
+Three of these ship their own NOTICE file, reproduced here per the license's
 Section 4(d):
 
 > AWS SDK for Go
@@ -60,6 +65,14 @@ Section 4(d):
 > Copyright 2014-2015 Stripe, Inc.
 
 > Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+> pb33f/go-yaml: the files under internal/libyaml were ported to Go from C
+> files of libyaml, and thus are still covered by their original MIT license,
+> with the additional copyright starting in 2011 when the project was ported
+> over. Copyright 2006-2010 Kirill Simonov, https://opensource.org/license/mit.
+> All the remaining project files are covered by the Apache license:
+> Copyright 2011-2019 Canonical Ltd; Copyright 2025 The go-yaml Project
+> Contributors.
 
 Full license text:
 
@@ -246,7 +259,7 @@ Full license text:
 
 Covers (copyright line shown per project): `anthropics/anthropic-sdk-go`
 ("Copyright 2023 Anthropic, PBC."), `buger/jsonparser` ("Copyright (c) 2016
-Leonid Bugaev"), `dustin/go-humanize` ("Copyright (c) 2005-2008 Dustin
+Leonid Bugaev"), `cespare/xxhash/v2` ("Copyright (c) 2016 Caleb Spare"), `dustin/go-humanize` ("Copyright (c) 2005-2008 Dustin
 Sallings"), `invopop/jsonschema` ("Copyright (C) 2014 Alec Thomas"),
 `jackc/pgpassfile` ("Copyright (c) 2019 Jack Christensen"),
 `jackc/pgservicefile` ("Copyright (c) 2020 Jack Christensen"), `jackc/pgx/v5`
@@ -255,9 +268,10 @@ Sallings"), `invopop/jsonschema` ("Copyright (C) 2014 Alec Thomas"),
 MATSUMOTO"), `ncruces/go-strftime` ("Copyright (c) 2022 Nuno Cruces"),
 `standard-webhooks/standard-webhooks/libraries` ("Copyright (c) 2023 Svix"),
 `tidwall/gjson`, `tidwall/match`, `tidwall/pretty`, `tidwall/sjson`
-("Copyright (c) 2016-2017 Josh Baker"), `go.yaml.in/yaml/v4` and
-`gopkg.in/yaml.v3` (MIT-licensed portion; see the Apache-2.0 section above
-for their dual-licensed portion, per each project's own LICENSE file).
+("Copyright (c) 2016-2017 Josh Baker"), and `gopkg.in/yaml.v3` and the
+libyaml-derived files of `pb33f/go-yaml` (MIT-licensed portion; see the
+Apache-2.0 section above for their dual-licensed portion, per each project's
+own LICENSE file).
 
 Full license text (the standard MIT template each project above uses,
 substituting its own copyright line above for "[project's copyright line]"):

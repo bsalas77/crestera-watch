@@ -19,9 +19,15 @@ The compose file has no default secrets, so it refuses to start until that file
 exists. Postgres, OpenSearch and VictoriaMetrics are only reachable by the server
 container, not from your network.
 
-`--build` matters when you upgrade: it rebuilds the server image from the new
-package instead of reusing the old one. Your data lives in Docker volumes and
-carries over.
+To upgrade, run these from the new package. They fetch current base images and
+rebuild the server image from the new package instead of reusing the old ones.
+Your data lives in Docker volumes and carries over:
+
+```bash
+docker compose -f deploy/docker-compose.yml pull
+docker compose -f deploy/docker-compose.yml build --pull
+docker compose -f deploy/docker-compose.yml up -d
+```
 
 Open:
 

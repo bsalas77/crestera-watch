@@ -166,8 +166,19 @@ docker compose -f deploy/docker-compose.yml up -d
 
 If your admin account still has the old default password, change it in Settings.
 
-Use `--build` on upgrades too, so the server image is rebuilt from the new
-binaries rather than reused. Data stays in the named volumes.
+On upgrades, fetch current base images and rebuild the server image from the
+new binaries. Data stays in the named volumes:
+
+```bash
+docker compose -f deploy/docker-compose.yml pull
+docker compose -f deploy/docker-compose.yml build --pull
+docker compose -f deploy/docker-compose.yml up -d
+```
+
+Without `pull` and `--pull`, Docker keeps reusing the Postgres, OpenSearch,
+VictoriaMetrics and Alpine images from your first install, along with any
+security fixes they are missing. Running the same three commands from time to
+time picks those fixes up.
 
 Open:
 
