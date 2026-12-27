@@ -19,6 +19,11 @@ The compose file has no default secrets, so it refuses to start until that file
 exists. Postgres, OpenSearch and VictoriaMetrics are only reachable by the server
 container, not from your network.
 
+The dashboard answers on this computer only. To let agents and browsers on other
+computers connect, see "Connecting from other computers" in `docs/deployment.md`.
+**Upgrading from 2.2.1 or earlier**, set `CRESTERAWATCH_BIND_ADDRESS` in
+`deploy/.env` first if other computers already connect, or they will be cut off.
+
 To upgrade, run these from the new package. They fetch current base images and
 rebuild the server image from the new package instead of reusing the old ones.
 Your data lives in Docker volumes and carries over:

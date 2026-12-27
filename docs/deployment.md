@@ -152,6 +152,25 @@ package would let anyone who has read it sign in. Only the API port (8080) is
 published; Postgres, OpenSearch and VictoriaMetrics are reachable only from the
 server container.
 
+**Connecting from other computers.** Port 8080 answers on this computer only
+(`127.0.0.1`), because the listener is plain HTTP until HTTPS is set up. The
+better way to open it is an HTTPS reverse proxy on this host that forwards to
+`127.0.0.1:8080`. To open the port itself, set this in `deploy/.env` and run
+`docker compose -f deploy/docker-compose.yml up -d` again:
+
+```text
+CRESTERAWATCH_BIND_ADDRESS=0.0.0.0
+```
+
+Without HTTPS, sign-ins, agent tokens and logs then cross the network in clear
+text.
+
+**Upgrading from 2.2.1 or earlier.** Those versions published port 8080 on every
+network. If agents or browsers on other computers connect to this server, add
+`CRESTERAWATCH_BIND_ADDRESS` to `deploy/.env` before upgrading, or they lose the
+connection. OpenSearch is now built without its unused plugins; its data volume
+carries over.
+
 **Upgrading from 2.0.x.** Earlier compose files used the fixed database password
 `cresterawatch` and published the database, OpenSearch and VictoriaMetrics ports.
 `docker-setup.sh` notices the existing database volume and keeps that password so
